@@ -1,0 +1,21 @@
+sonos_night:
+  module: sonos_night
+  class: SonosNight
+  log: sonos_night_log
+
+  # Quiet hours, AppDaemon local time (Sun Peaks). Wraps past midnight.
+  start: "22:00"
+  end: "07:00"
+  limit: 0.25
+
+  # "name" is the Sonos room name; the hub matches on it.
+  rooms:
+    - entity: media_player.unnamed_room_2
+      name: Top Deck
+    - entity: media_player.unnamed_room_4
+      name: Hot Tub
+    - entity: media_player.unnamed_room_5
+      name: Lower Deck
+
+  # On = no limit tonight. Turned back off when quiet hours end.
+  override_entity: input_boolean.sonos_night_limit_override
