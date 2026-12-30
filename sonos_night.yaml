@@ -1,6 +1,7 @@
 sonos_night:
   module: sonos_night
   class: SonosNight
+  disable: true  # replaced by BDH speakers quiet hours (2026-11-18)
   log: sonos_night_log
 
   # Quiet hours, AppDaemon local time (Sun Peaks). Wraps past midnight.
